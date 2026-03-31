@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Register Page</title>
+
+<!-- Signup page CSS -->
+<link rel="stylesheet" th:href="@{/css/base/signup.css}">
+
+<!-- Font Awesome for eye icon -->
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+	<section class="container-fluid d-flex justify-content-center mb-5">
+
+		<div class="col-md-6 mt-2">
+
+			<div class="my-card p-4 shadow">
+
+				<!-- Alert message -->
+				<div class="text-center mb-3" th:if="${session.message}">
+					<div th:class="'alert ' + ${session.message.type}" role="alert">
+						<p th:text="${session.message.content}"></p>
+					</div>
+				</div>
+
+				<!-- Register image -->
+				<div class="container text-center mb-3">
+					<img th:src="@{/img/register.png}" alt="Register">
+				</div>
+
+				<h4 class="text-center mb-3">Register Here!</h4>
+
+				<form th:action="@{/do_register}" method="post" th:object="${user}">
+
+					<!-- Name Field -->
+					<div class="mb-3 position-relative">
+						<label for="name_field">Your Name</label>
+						<div th:if="${#fields.hasErrors('name')}" class="error-indicator">!</div>
+						<input type="text" th:field="*{name}" class="form-control"
+							id="name_field" placeholder="Enter your name">
+						<div class="text-danger" th:if="${#fields.hasErrors('name')}"
+							th:errors="*{name}"></div>
+					</div>
+
+					<!-- Email Field -->
+					<div class="mb-3 position-relative">
+						<label for="email_field">Your Email</label>
+						<div th:if="${#fields.hasErrors('email')}" class="error-indicator">!</div>
+						<input type="email" th:field="*{email}" class="form-control"
+							id="email_field" placeholder="Enter your email">
+						<div class="text-danger" th:if="${#fields.hasErrors('email')}"
+							th:errors="*{email}"></div>
+					</div>
+
+					<!-- Password Field -->
+					<div class="mb-3">
+						<label for="password_field">Your Password</label>
+						<div class="position-relative">
+							<div th:if="${#fields.hasErrors('password')}"
+								class="error-indicator">!</div>
+							<input type="password" th:field="*{password}"
+								class="form-control" id="password_field"
+								placeholder="Enter your password"> <i
+								class="fa-solid fa-eye" onclick="togglePassword()"
+								style="position: absolute; right: 10px; top: 10px; cursor: pointer;"></i>
+						</div>
+						<div class="text-danger" th:if="${#fields.hasErrors('password')}"
+							th:errors="*{password}"></div>
+					</div>
+
+					<!-- About Field (TinyMCE) -->
+					<div class="mb-3">
+						<label for="mytextarea">About Yourself</label>
+						<textarea th:field="*{about}" id="mytextarea" class="form-control"
+							placeholder="Enter something about yourself" rows="5"></textarea>
+					</div>
+
+					<!-- Agreement -->
+					<div class="form-group text-center">
+						<div class="d-flex align-items-center">
+							<input type="checkbox" name="agreement" class="form-check-input"
+								id="agreement"> <label for="agreement"
+								class="form-check-label text-left"> Accept terms and
+								conditions </label>
+						</div>
+					</div>
+
+					<!-- Buttons -->
+					<div class="text-center mt-3">
+						<button type="submit" class="btn btn-primary text-white">Submit</button>
+						<button type="reset" class="btn btn-warning">Reset</button>
+					</div>
+
+				</form>
+			</div>
+		</div>
+	</section>
+
+	<!-- Password Toggle Script -->
+	<script>
+function togglePassword() {
+    const passwordField = document.getElementById('password_field');
+    const eyeIcon = document.querySelector('.fa-eye, .fa-eye-slash');
+
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        eyeIcon.classList.remove('fa-eye');
+        eyeIcon.classList.add('fa-eye-slash');
+    } else {
+        passwordField.type = 'password';
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
+    }
+}
+</script>
+
+</body>
+</html>
+

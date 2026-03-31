@@ -1,0 +1,90 @@
+/* ===== Page Background ===== */
+body {
+	background: linear-gradient(135deg, #667eea, #764ba2);
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* ===== Main Container ===== */
+.help-container {
+	max-width: 600px;
+	width: 100%;
+}
+
+/* ===== Title ===== */
+.title {
+	font-weight: 700;
+	color: white;
+	margin-bottom: 10px;
+	font-size: 32px;
+}
+
+.title i {
+	color: #ffd43b;
+}
+
+/* ===== Subtitle ===== */
+.subtitle {
+	color: #f1f1f1;
+	margin-bottom: 30px;
+}
+
+/* ===== Card Design ===== */
+.support-card {
+	border: none;
+	border-radius: 15px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+	overflow: hidden;
+}
+
+/* ===== Card Body ===== */
+.card-body {
+	padding: 35px;
+}
+
+/* ===== Input Fields ===== */
+.form-control {
+	border-radius: 8px;
+	padding: 12px;
+	border: 1px solid #ddd;
+	transition: 0.3s;
+}
+
+.form-control:focus {
+	border-color: #667eea;
+	box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+/* ===== Labels ===== */
+.form-label {
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+
+/* ===== Button ===== */
+.btn-primary {
+	background: #667eea;
+	border: none;
+	padding: 12px;
+	font-weight: 600;
+	border-radius: 8px;
+	transition: 0.3s;
+}
+
+.btn-primary:hover {
+	background: #4b5be3;
+	transform: translateY(-2px);
+}
+
+/* ===== Responsive ===== */
+@media ( max-width :768px) {
+	.help-container {
+		padding: 10px;
+	}
+	.card-body {
+		padding: 25px;
+	}
+}

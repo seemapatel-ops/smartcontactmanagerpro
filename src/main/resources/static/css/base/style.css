@@ -1,0 +1,112 @@
+/* ===== RESET ===== */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	background: rgb(128, 128, 255);;
+	min-height: 100vh;
+	color: #fff;
+}
+
+.navbar {
+	padding: 14px 40px;
+	background: rgb(128, 0, 255);
+	backdrop-filter: blur(10px);
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+	display: flex;
+	align-items: center;
+}
+
+/* ===== BRAND ===== */
+.navbar-brand {
+	font-size: 24px;
+	font-weight: 600;
+	letter-spacing: 1px;
+	transition: 0.3s;
+	margin-right: auto; /* ye links ko right push karega */
+}
+
+.navbar-brand:hover {
+	color: #ffd369 !important;
+}
+
+/* ===== NAV LINKS ===== */
+.navbar-nav {
+	display: flex;
+	align-items: center;
+	gap: 25px;
+}
+
+.navbar-nav .nav-link {
+	font-weight: 500;
+	position: relative;
+	transition: 0.3s;
+	color: white !important;
+}
+
+/* hover */
+.navbar-nav .nav-link:hover {
+	color: #ffd369 !important;
+}
+
+/* underline animation */
+.navbar-nav .nav-link::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: -5px;
+	width: 0%;
+	height: 2px;
+	background: #ffd369;
+	transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover::after {
+	width: 100%;
+}
+
+/* active link */
+.navbar-nav .nav-link.active {
+	color: #ffd369 !important;
+}
+
+/* ===== PAGE CONTENT ===== */
+.container {
+	padding: 40px;
+}
+
+/* ===== CARD STYLE ===== */
+.card {
+	border: none;
+	border-radius: 10px;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== BUTTON ===== */
+.btn-primary {
+	background: #ffd369;
+	border: none;
+	color: #000;
+	font-weight: 600;
+	transition: 0.3s;
+}
+
+.btn-primary:hover {
+	background: #ffc107;
+	transform: scale(1.05);
+}
+
+/* ===== MOBILE ===== */
+@media ( max-width :991px) {
+	.navbar-nav {
+		text-align: center;
+	}
+	.navbar-nav .nav-link {
+		margin: 10px 0;
+	}
+}

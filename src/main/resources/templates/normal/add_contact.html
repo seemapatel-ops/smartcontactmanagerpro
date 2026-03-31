@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Contact - Contact Manager</title>
+
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+   <link rel="stylesheet" th:href="@{/css/addcontact.css}">
+    
+<body>
+    <div class="contact-form-container">
+        <!-- Form Header -->
+        <div class="form-header">
+            <div class="header-icon-wrapper">
+                <i class="fas fa-address-card"></i>
+            </div>
+            <h2 th:text="${title}" class="form-title">Add New Contact</h2>
+            <p class="form-subtitle">Fill in the details to add a new contact to your address book</p>
+        </div>
+
+        <!-- Form Body -->
+        <div class="form-body">
+            <form th:action="@{/user/process-contact}" 
+                  method="post" 
+                  enctype="multipart/form-data"
+                  th:object="${contact}"
+                  id="contactForm"
+                  class="contact-form">
+                
+                <!-- Name Field with Icon -->
+                <div class="form-group floating">
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" 
+                               th:field="*{name}" 
+                               class="form-control" 
+                               placeholder=" "
+                               id="name"
+                               required>
+                        <label class="form-label" for="name">Full Name</label>
+                    </div>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" 
+                         th:errors="*{name}">Name is required</div>
+                </div>
+
+                <!-- Email Field with Icon -->
+                <div class="form-group floating">
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" 
+                               th:field="*{email}" 
+                               class="form-control" 
+                               placeholder=" "
+                               id="email"
+                               required>
+                        <label class="form-label" for="email">Email Address</label>
+                    </div>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" 
+                         th:errors="*{email}">Valid email is required</div>
+                </div>
+
+                <!-- Phone Field with Icon -->
+                <div class="form-group floating">
+                    <div class="input-icon">
+                        <i class="fas fa-phone-alt"></i>
+                        <input type="tel" 
+                               th:field="*{phone}" 
+                               class="form-control" 
+                               placeholder=" "
+                               id="phone"
+                               required>
+                        <label class="form-label" for="phone">Phone Number</label>
+                    </div>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('phone')}" 
+                         th:errors="*{phone}">Phone number is required</div>
+                </div>
+
+                <!-- Profile Image with Preview -->
+                <div class="form-group image-upload-group">
+                    <label class="form-label image-label">
+                        <i class="fas fa-image"></i> Profile Image
+                    </label>
+                    <div class="file-input-wrapper">
+                        <div class="file-input-label" onclick="document.getElementById('profileImage').click()">
+                            <i class="fas fa-cloud-upload-alt"></i> Choose Profile Picture
+                        </div>
+                        <input type="file" 
+                               name="profileImage" 
+                               id="profileImage" 
+                               class="form-control file-input" 
+                               accept="image/*"
+                               onchange="previewImage(this)">
+                    </div>
+                    <div class="image-preview" id="imagePreview">
+                        <img id="previewImg" src="#" alt="Preview">
+                    </div>
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle"></i> Supported formats: JPG, PNG, GIF (Max 5MB)
+                    </small>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-plus-circle"></i> Add Contact
+                    </button>
+                    <button type="reset" class="btn btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-undo-alt"></i> Reset
+                    </button>
+                    <a th:href="@{/user/dashboard}" href="#" class="btn btn-secondary cancel-btn">
+                        <i class="fas fa-arrow-left"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+<!-- External JavaScript -->
+<script>
+    // Image Preview Function
+    function previewImage(input) {
+        const preview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+        
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                preview.style.display = 'block';
+                preview.classList.add('show');
+            }
+            
+            reader.readAsDataURL(input.files[0]);
+            
+            // Validate file size (5MB limit)
+            const fileSize = input.files[0].size;
+            const maxSize = 5 * 1024 * 1024;
+            
+            if (fileSize > maxSize) {
+                alert('File size exceeds 5MB. Please choose a smaller file.');
+                input.value = '';
+                preview.style.display = 'none';
+                preview.classList.remove('show');
+                return;
+            }
+            
+            // Validate file type
+            const fileType = input.files[0].type;
+            const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/jpg', 'image/webp'];
+            
+            if (!validTypes.includes(fileType)) {
+                alert('Please upload only JPG, PNG, GIF, or WEBP files.');
+                input.value = '';
+                preview.style.display = 'none';
+                preview.classList.remove('show');
+            }
+        } else {
+            preview.style.display = 'none';
+            preview.classList.remove('show');
+            previewImg.src = '#';
+        }
+    }
+    
+    // Reset Form Function
+    function resetForm() {
+        const form = document.getElementById('contactForm');
+        if (form) form.reset();
+        
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+        
+        if (imagePreview) {
+            imagePreview.style.display = 'none';
+            imagePreview.classList.remove('show');
+        }
+        if (previewImg) previewImg.src = '#';
+        
+        // Remove invalid classes from all inputs
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            input.classList.remove('is-invalid');
+        });
+        
+        // Clear any error messages
+        const errorMessages = document.querySelectorAll('.invalid-feedback');
+        errorMessages.forEach(error => {
+            error.style.display = 'none';
+        });
+    }
+    
+    // Form Submit with Loading State
+    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // Validate required fields
+        const name = document.getElementById('name')?.value.trim();
+        const email = document.getElementById('email')?.value.trim();
+        const phone = document.getElementById('phone')?.value.trim();
+        
+        let hasError = false;
+        
+        if (!name) {
+            document.getElementById('name')?.classList.add('is-invalid');
+            hasError = true;
+        }
+        
+        if (!email) {
+            document.getElementById('email')?.classList.add('is-invalid');
+            hasError = true;
+        } else {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('email')?.classList.add('is-invalid');
+                hasError = true;
+            }
+        }
+        
+        if (!phone) {
+            document.getElementById('phone')?.classList.add('is-invalid');
+            hasError = true;
+        }
+        
+        if (hasError) {
+            e.preventDefault();
+            alert('Please fill in all required fields correctly.');
+            return;
+        }
+        
+        // Show loading state
+        submitBtn.classList.add('btn-loading');
+        const originalContent = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding Contact...';
+        submitBtn.disabled = true;
+        
+        // Note: Form will submit normally, this is just visual feedback
+        // The loading state will be reset after 30 seconds as a fallback
+        setTimeout(() => {
+            if (submitBtn.classList.contains('btn-loading')) {
+                submitBtn.classList.remove('btn-loading');
+                submitBtn.innerHTML = originalContent;
+                submitBtn.disabled = false;
+            }
+        }, 30000);
+    });
+    
+    // Real-time Validation
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone');
+    
+    if (nameInput) {
+        nameInput.addEventListener('blur', function() {
+            if (this.value.trim() === '') {
+                this.classList.add('is-invalid');
+            } else if (this.value.trim().length < 2) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+        
+        nameInput.addEventListener('input', function() {
+            if (this.value.trim() !== '' && this.value.trim().length >= 2) {
+                this.classList.remove('is-invalid');
+            }
+        });
+    }
+    
+    if (emailInput) {
+        emailInput.addEventListener('blur', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (this.value.trim() === '') {
+                this.classList.add('is-invalid');
+            } else if (!emailRegex.test(this.value)) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+        
+        emailInput.addEventListener('input', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (this.value.trim() !== '' && emailRegex.test(this.value)) {
+                this.classList.remove('is-invalid');
+            }
+        });
+    }
+    
+    if (phoneInput) {
+        // Auto-format phone number
+        phoneInput.addEventListener('input', function(e) {
+            let value = this.value.replace(/[^0-9]/g, '');
+            if (value.length > 10) {
+                value = value.slice(0, 10);
+            }
+            if (value.length > 6) {
+                value = value.slice(0, 3) + '-' + value.slice(3, 6) + '-' + value.slice(6);
+            } else if (value.length > 3) {
+                value = value.slice(0, 3) + '-' + value.slice(3);
+            }
+            this.value = value;
+            
+            // Remove invalid class if valid
+            if (value.replace(/[^0-9]/g, '').length === 10) {
+                this.classList.remove('is-invalid');
+            }
+        });
+        
+        phoneInput.addEventListener('blur', function() {
+            const cleanNumber = this.value.replace(/[^0-9]/g, '');
+            if (this.value.trim() === '') {
+                this.classList.add('is-invalid');
+            } else if (cleanNumber.length !== 10) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+    }
+    
+    // Smooth scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    // Add animation on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.querySelector('.contact-form-container');
+        if (container) {
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                container.style.transition = 'all 0.5s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        }
+    });
+</script>
+
+</body>
+</html>

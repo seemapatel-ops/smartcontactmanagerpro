@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | Smart Contact Manager</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- External Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/edit_profile.css}">
+</head>
+<body>
+
+    <!-- ================= MODERN NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" th:href="@{/user/index}">
+                <i class="fas fa-address-book"></i>
+                <span>Smart Contact Manager</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-3">
+                <a th:href="@{/user/index}" class="nav-link nav-link-custom">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span th:text="${user.name}">User</span>
+                </div>
+                <a th:href="@{/logout}" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= MAIN WRAPPER ================= -->
+    <div class="container-fluid main-wrapper">
+        <div class="row">
+
+            <!-- ================= SIDEBAR ================= -->
+            <div class="col-md-3 col-lg-2 sidebar">
+                <div class="sidebar-header">
+                    <h5><i class="fas fa-bars"></i> MENU</h5>
+                </div>
+                <ul class="nav flex-column sidebar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/user/index}">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/user/profile}">
+                            <i class="fas fa-user-circle"></i> Profile
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/user/settings}">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ================= MAIN CONTENT ================= -->
+            <div class="col-md-9 col-lg-10 main-content">
+                <div class="page-header">
+                    <h2>Edit Profile</h2>
+                    <p class="text-muted">Update your personal information</p>
+                </div>
+
+                <div class="form-card">
+                    <form th:action="@{/user/update-profile}" method="post" th:object="${user}">
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label for="name">
+                                <i class="fas fa-user"></i> Full Name
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="name"
+                                   th:value="${user.name}"
+                                   name="name"
+                                   placeholder="Enter your full name"
+                                   required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" 
+                                   class="form-control" 
+                                   id="email"
+                                   th:value="${user.email}"
+                                   name="email"
+                                   placeholder="Enter your email"
+                                   required>
+                        </div>
+
+                        <!-- About / Bio -->
+                        <div class="form-group">
+                            <label for="about">
+                                <i class="fas fa-info-circle"></i> About Me
+                            </label>
+                            <textarea class="form-control" 
+                                      id="about"
+                                      rows="4" 
+                                      name="about"
+                                      placeholder="Tell something about yourself...">th:text="${user.about}"</textarea>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-update">
+                                <i class="fas fa-save"></i> Update Profile
+                            </button>
+                            <a th:href="@{/user/profile}" class="btn btn-cancel">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

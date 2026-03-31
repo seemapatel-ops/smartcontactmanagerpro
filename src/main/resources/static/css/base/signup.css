@@ -1,0 +1,341 @@
+/* Base Layout */
+body {
+	margin: 0 !important;
+	padding: 0 !important;
+	min-height: 100vh;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	font-family: 'Inter', sans-serif;
+}
+
+/* Sirf form section ko neeche karega - Nav ko nahi */
+section {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+	position: relative;
+	z-index: 1;
+	margin-top: 0 !important; /* Nav ke saath chipka hua */
+	margin-bottom: 2rem;
+}
+
+/* Sirf form card ko neeche shift karega */
+.my-card {
+	background: rgba(255, 255, 255, 0.98) !important;
+	border-radius: 25px !important;
+	box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+	overflow: hidden;
+	transition: all 0.3s ease;
+	padding: 1.5rem !important;
+	margin: 0 auto;
+	width: 100%;
+	margin-top: 80px !important;
+	/* YAHI SE FORM NICHE AAYEGA - Nav ko move nahi karega */
+}
+
+.my-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* Alert Messages */
+.alert {
+	padding: 0.6rem 1rem;
+	border-radius: 20px;
+	margin-bottom: 1rem;
+	font-size: 0.85rem;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.alert-success {
+	background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+	color: white;
+}
+
+.alert-danger {
+	background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+	color: white;
+}
+
+.alert p {
+	margin: 0;
+}
+
+/* Register Image */
+.container.text-center {
+	margin-bottom: 0.8rem !important;
+	text-align: center;
+}
+
+.container.text-center img {
+	width: 70px;
+	height: auto;
+	filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	border-radius: 50%;
+	padding: 12px;
+	margin: 0 auto;
+}
+
+/* Heading */
+h4.text-center {
+	font-size: 1.6rem;
+	font-weight: 700;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	margin-bottom: 1rem;
+	text-align: center;
+	position: relative;
+}
+
+h4.text-center::after {
+	content: '';
+	position: absolute;
+	bottom: -8px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 50px;
+	height: 2px;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	border-radius: 2px;
+}
+
+/* Form Fields */
+.mb-3 {
+	margin-bottom: 0.8rem !important;
+	width: 100%;
+}
+
+/* Form Labels */
+label {
+	font-weight: 600;
+	color: #4a5568;
+	margin-bottom: 0.3rem;
+	font-size: 0.8rem;
+	letter-spacing: 0.3px;
+	display: block;
+}
+
+/* Form Controls */
+.form-control {
+	width: 100%;
+	padding: 0.6rem 0.9rem;
+	border: 1.5px solid #e2e8f0;
+	border-radius: 12px;
+	font-size: 0.85rem;
+	transition: all 0.2s ease;
+	font-family: 'Inter', sans-serif;
+	background: white;
+	color: #2d3748;
+}
+
+.form-control:focus {
+	outline: none;
+	border-color: #667eea;
+	box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Textarea */
+textarea.form-control {
+	resize: vertical;
+	min-height: 70px;
+	padding: 0.6rem 0.9rem;
+	line-height: 1.4;
+}
+
+/* Position Relative Container */
+.position-relative {
+	position: relative;
+}
+
+/* Password Toggle Icon */
+.fa-eye, .fa-eye-slash {
+	position: absolute;
+	right: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	cursor: pointer;
+	color: #a0aec0;
+	transition: all 0.2s ease;
+	font-size: 0.9rem;
+	z-index: 2;
+	background: white;
+	padding-left: 5px;
+}
+
+.fa-eye:hover, .fa-eye-slash:hover {
+	color: #667eea;
+}
+
+/* Agreement Checkbox */
+.form-group.text-center {
+	margin-top: 0.8rem;
+	margin-bottom: 0.8rem;
+	text-align: center;
+}
+
+.d-flex.align-items-center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+	padding: 0.5rem 1rem;
+	border-radius: 40px;
+	transition: all 0.2s ease;
+	cursor: pointer;
+}
+
+.d-flex.align-items-center:hover {
+	background: linear-gradient(135deg, #edf2f7 0%, #e2e8f0 100%);
+}
+
+.form-check-input {
+	width: 14px;
+	height: 14px;
+	cursor: pointer;
+	accent-color: #667eea;
+	margin: 0;
+}
+
+.form-check-label {
+	color: #4a5568;
+	font-size: 0.8rem;
+	cursor: pointer;
+	margin-bottom: 0;
+	font-weight: 500;
+}
+
+/* Buttons */
+.text-center.mt-3 {
+	display: flex;
+	justify-content: center;
+	gap: 0.8rem;
+	flex-wrap: wrap;
+	margin-top: 0.8rem !important;
+}
+
+.btn {
+	padding: 0.5rem 1.5rem;
+	border: none;
+	border-radius: 40px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	box-shadow: 0 3px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 5px 18px rgba(102, 126, 234, 0.4);
+}
+
+.btn-warning {
+	background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+	color: white;
+	box-shadow: 0 3px 12px rgba(245, 158, 11, 0.3);
+}
+
+.btn-warning:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 5px 18px rgba(245, 158, 11, 0.4);
+}
+
+.btn:active {
+	transform: translateY(0);
+}
+
+/* Error Message */
+.text-danger {
+	color: #ef4444 !important;
+	font-size: 0.7rem;
+	margin-top: 0.2rem;
+	display: block;
+}
+
+/* Error Indicator Circle */
+.error-indicator {
+	position: absolute;
+	right: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 18px;
+	height: 18px;
+	background-color: #ef4444;
+	color: white;
+	font-weight: bold;
+	font-size: 12px;
+	border-radius: 50%;
+	text-align: center;
+	line-height: 18px;
+	pointer-events: none;
+	z-index: 5;
+}
+
+/* Fix buttons width */
+.text-center.mt-3 button {
+	width: auto !important;
+	min-width: 100px;
+	display: inline-block;
+}
+
+/* Responsive */
+@media ( max-width : 768px) {
+	.my-card {
+		margin-top: 60px !important; /* Mobile me kam gap */
+		padding: 1rem !important;
+	}
+	h4.text-center {
+		font-size: 1.3rem;
+	}
+	.container.text-center img {
+		width: 55px;
+		padding: 10px;
+	}
+	.btn {
+		padding: 0.45rem 1.2rem;
+		font-size: 0.8rem;
+	}
+	.form-control {
+		padding: 0.5rem 0.8rem;
+		font-size: 0.8rem;
+	}
+}
+
+@media ( max-width : 480px) {
+	.my-card {
+		margin-top: 50px !important; /* Small screen me kam gap */
+		padding: 0.8rem !important;
+	}
+	h4.text-center {
+		font-size: 1.2rem;
+	}
+	.container.text-center img {
+		width: 50px;
+		padding: 8px;
+	}
+	.btn {
+		padding: 0.4rem 1rem;
+		font-size: 0.75rem;
+		min-width: 85px;
+	}
+	.d-flex.align-items-center {
+		padding: 0.4rem 0.8rem;
+	}
+	.form-check-label {
+		font-size: 0.7rem;
+	}
+}

@@ -1,0 +1,253 @@
+/* Profile Page Styles */
+
+/* Container Styling */
+.container {
+    max-width: 800px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+/* Page Title */
+.container > h2 {
+    color: #333;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-left: 4px solid #007bff;
+    padding-left: 15px;
+}
+
+/* Profile Card */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.card-body {
+    padding: 30px;
+}
+
+/* Profile Image */
+.rounded-circle {
+    border: 4px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.rounded-circle:hover {
+    transform: scale(1.05);
+}
+
+/* User Name */
+.card-body h4 {
+    color: #333;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Profile Details */
+.card-body p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.card-body p strong {
+    color: #333;
+    font-weight: 600;
+    min-width: 80px;
+    display: inline-block;
+}
+
+/* Status Badge */
+.text-success, .text-danger {
+    font-weight: 500;
+}
+
+.text-success i, .text-danger i {
+    margin-right: 5px;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-info {
+    background: #17a2b8;
+    border: none;
+}
+
+.btn-info:hover {
+    transform: translateY(-2px);
+    background: #138496;
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.3);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    border: none;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    background: #5a6268;
+    box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+}
+
+/* Statistics Cards */
+.row .card {
+    background: white;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.row .card:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.row .card-body {
+    padding: 20px;
+}
+
+.row .card-body h3 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.text-primary {
+    color: #667eea !important;
+}
+
+.text-success {
+    color: #28a745 !important;
+}
+
+.text-info {
+    color: #17a2b8 !important;
+}
+
+.row .card-body p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .container > h2 {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+    
+    .card-body {
+        padding: 20px;
+    }
+    
+    .card-body h4 {
+        font-size: 20px;
+    }
+    
+    .card-body p {
+        font-size: 14px;
+    }
+    
+    .btn {
+        padding: 6px 15px;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+    
+    .row .card-body h3 {
+        font-size: 24px;
+    }
+    
+    .row .card-body p {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .mt-4 {
+        margin-top: 20px !important;
+    }
+    
+    .col-md-4 {
+        margin-bottom: 15px;
+    }
+    
+    .btn {
+        display: inline-block;
+        margin: 5px;
+        width: calc(50% - 10px);
+    }
+    
+    .btn-primary, .btn-info, .btn-secondary {
+        width: auto;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card, .row .card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}

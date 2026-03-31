@@ -1,0 +1,161 @@
+/* ===== BODY ===== */
+
+body{
+background: linear-gradient(135deg,#667eea,#764ba2);
+min-height:100vh;
+font-family:'Segoe UI',sans-serif;
+}
+
+
+/* ===== HEADER ===== */
+
+h1{
+font-weight:700;
+letter-spacing:1px;
+}
+
+.text-white-50{
+font-size:14px;
+}
+
+
+/* ===== CARD STYLE ===== */
+
+.card{
+border:none;
+border-radius:15px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+
+/* ===== CONTACT CARD ===== */
+
+.contact-card .card{
+padding:10px;
+}
+
+.contact-card img{
+transition:0.3s;
+}
+
+.contact-card:hover img{
+transform:scale(1.1);
+box-shadow:0 0 15px rgba(255,215,0,0.8);
+}
+
+
+/* ===== BUTTON GROUP ===== */
+
+.btn-group .btn{
+border-radius:30px;
+padding:5px 12px;
+transition:0.3s;
+}
+
+.btn-outline-info:hover{
+background:#0dcaf0;
+color:white;
+}
+
+.btn-outline-warning:hover{
+background:#ffc107;
+color:white;
+}
+
+.btn-outline-danger:hover{
+background:#dc3545;
+color:white;
+}
+
+
+/* ===== SEARCH BOX ===== */
+
+.input-group{
+border-radius:40px;
+overflow:hidden;
+}
+
+.input-group-text{
+border:none;
+}
+
+.form-control{
+border:none;
+}
+
+.form-control:focus{
+box-shadow:none;
+}
+
+
+/* ===== STATS CARD ===== */
+
+.card-body i{
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+}
+
+
+/* ===== PAGINATION ===== */
+
+.pagination .page-link{
+border-radius:30px;
+margin:0 5px;
+border:none;
+color:#667eea;
+font-weight:600;
+}
+
+.pagination .page-link:hover{
+background:#667eea;
+color:white;
+}
+
+.pagination .active .page-link{
+background:#667eea;
+border:none;
+}
+
+
+/* ===== EMPTY STATE ===== */
+
+.fa-star.fa-4x{
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+
+/* ===== ALERT ===== */
+
+.alert{
+border-radius:10px;
+}
+
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width:768px){
+
+.contact-card{
+margin-bottom:20px;
+}
+
+h1{
+font-size:26px;
+}
+}

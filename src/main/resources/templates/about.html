@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Smart Contact Manager</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- External CSS with Thymeleaf -->
+    <link rel="stylesheet" th:href="@{/css/base/about.css}">
+</head>
+<body>
+
+<section class="about-page">
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-badge">
+                <i class="fas fa-address-card"></i> Smart Contact Manager
+            </div>
+            <h1>Manage Your Contacts <span class="gradient-text">The Smart Way</span></h1>
+            <p class="hero-description">A complete solution to store, organize, and access all your important contacts in one secure place.</p>
+            <div class="hero-buttons">
+                <!-- Add Contact button with Thymeleaf -->
+                <a th:href="@{/user/add-contact}" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i> Add Contact
+                </a>
+                <!-- View Contacts button with Thymeleaf -->
+                <a th:href="@{/user/show-contacts}" class="btn btn-outline">
+                    <i class="fas fa-eye"></i> View Contacts
+                </a>
+            </div>
+        </div>
+
+        <!-- What is This Project -->
+        <div class="project-intro">
+            <div class="intro-content">
+                <span class="section-tag">About The Project</span>
+                <h2>What is Smart Contact Manager?</h2>
+                <p><strong>Smart Contact Manager</strong> is a web application that helps you manage all your contacts digitally. Instead of saving numbers in a notebook or scattered across different apps, this platform gives you one central place to store everything.</p>
+                <p>Whether it's your family members, friends, business clients, or emergency contacts - everything stays organized, searchable, and accessible whenever you need it.</p>
+                <div class="intro-stats">
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Contacts Stored</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Access</span>
+                    </div>
+                </div>
+            </div>
+            <div class="intro-image">
+                <i class="fas fa-address-book"></i>
+            </div>
+        </div>
+
+        <!-- Features - What Users Can Do -->
+        <div class="features-section">
+            <div class="section-header">
+                <span class="section-tag">Features</span>
+                <h2>Everything You Need to Manage Contacts</h2>
+                <p>Simple, powerful tools to keep your contacts organized</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Add Contacts</h3>
+                    <p>Save contact details including name, email, phone number, address, and profile picture.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3>Update Contacts</h3>
+                    <p>Edit any contact information whenever details change. Always stay up to date.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                    <h3>Delete Contacts</h3>
+                    <p>Remove contacts you no longer need with a simple click. Keep your list clean.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Smart Search</h3>
+                    <p>Find any contact instantly by name, email, or phone number. No more scrolling.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Contact Categories</h3>
+                    <p>Organize contacts by categories like Family, Friends, Work, or create custom tags.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3>Profile Pictures</h3>
+                    <p>Add photos to contacts for quick recognition. See faces, not just names.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="how-it-works">
+            <div class="section-header">
+                <span class="section-tag">Simple Process</span>
+                <h2>Get Started in 3 Easy Steps</h2>
+                <p>Managing contacts has never been this simple</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+                    <h3>Create Your Account</h3>
+                    <p>Sign up with your email and create your personal account. It's free and takes just a minute.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fas fa-address-card"></i></div>
+                    <h3>Add Your Contacts</h3>
+                    <p>Start adding contacts with all their details - name, number, email, address, and photo.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Manage & Organize</h3>
+                    <p>View, search, edit, or delete contacts anytime. Everything is organized and accessible.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why Users Love It -->
+        <div class="benefits-section">
+            <div class="section-header">
+                <span class="section-tag">Why Choose Us</span>
+                <h2>Why People Love Smart Contact Manager</h2>
+                <p>See what makes this platform the smart choice for contact management</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>Save Time</h3>
+                    <p>Find any contact in seconds with powerful search. No more flipping through notebooks.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure & Private</h3>
+                    <p>Your contacts are safe. Only you can access your personal contact list.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Access Anywhere</h3>
+                    <p>Your contacts are in the cloud. Access them from any device, anywhere.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Works on All Devices</h3>
+                    <p>Use on desktop, tablet, or mobile. The design adapts to your screen.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>Easy to Use</h3>
+                    <p>Clean, simple interface. No technical skills needed to manage your contacts.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-headset"></i>
+                    <h3>Support Available</h3>
+                    <p>Need help? Our support team is ready to assist you anytime.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Who Can Use -->
+        <div class="audience-section">
+            <div class="section-header">
+                <span class="section-tag">Perfect For</span>
+                <h2>Who Can Use Smart Contact Manager?</h2>
+                <p>Designed for everyone who needs to manage contacts efficiently</p>
+            </div>
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Business Professionals</h3>
+                    <p>Keep all your clients, partners, and business contacts organized in one place.</p>
+                </div>
+                <div class="audience-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Families</h3>
+                    <p>Store family contacts, relatives, doctors, and important numbers safely.</p>
+                </div>
+                <div class="audience-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Students</h3>
+                    <p>Manage classmates, professors, and study group contacts easily.</p>
+                </div>
+                <div class="audience-card">
+                    <i class="fas fa-store"></i>
+                    <h3>Small Business Owners</h3>
+                    <p>Organize customer contacts, vendors, and suppliers efficiently.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonial / Quote -->
+        <div class="quote-section">
+            <i class="fas fa-quote-left quote-icon"></i>
+            <p>"Smart Contact Manager has completely changed how I organize my contacts. Everything is just a click away, and I never lose important numbers anymore."</p>
+            <div class="quote-author">
+                <i class="fas fa-user-circle"></i>
+                <span>Happy User</span>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h3>Ready to organize your contacts smarter?</h3>
+            <p>Join thousands of users who trust Smart Contact Manager for their contact management needs.</p>
+            <div class="cta-buttons">
+                <!-- Get Started button with Thymeleaf -->
+                <a th:href="@{/signup}" class="btn btn-large btn-primary">
+                    <i class="fas fa-rocket"></i> Get Started Now
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="page-footer">
+            <p><i class="far fa-copyright"></i> 2026 Smart Contact Manager | Making contact management simple and smart</p>
+            <div class="footer-links">
+                <!-- Home button with Thymeleaf -->
+                <a th:href="@{/home}"><i class="fas fa-home"></i> Home</a> 
+                <!-- Help button with Thymeleaf -->
+                <a th:href="@{/user/help}"><i class="fas fa-question-circle"></i> Help</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

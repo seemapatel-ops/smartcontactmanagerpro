@@ -1,0 +1,83 @@
+/* Reset body margin and padding */
+body {
+	margin: 0;
+	padding: 0;
+}
+
+/* Navbar styling - agar aapke paas navbar ka class hai */
+.navbar {
+	margin: 0;
+	padding: 0;
+	position: relative;
+	top: 0;
+	left: 0;
+	width: 100%;
+}
+
+/* Contact Section - Nav ke theek neeche se start */
+.contact {
+	width: 100%;
+	height: 93vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+		url('/img/contact.jpg') center/cover no-repeat;
+	color: white;
+	margin: 0;
+	padding: 0;
+	position: relative;
+	top: 0;
+}
+
+/* Agar container ya wrapper hai to uske liye */
+.container-fluid, .main-container, .wrapper {
+	margin: 0;
+	padding: 0;
+}
+
+/* Heading */
+.contact h1 {
+	font-size: 45px;
+	font-weight: bold;
+}
+
+/* Paragraph */
+.contact p {
+	width: 60%;
+	margin-top: 10px;
+}
+
+.start-btn {
+	margin-top: 25px;
+	padding: 10px 28px;
+	font-size: 16px;
+	border-radius: 25px;
+	background: #0d6efd;
+	border: none;
+	width: auto;
+	display: inline-block;
+	transition: 0.3s;
+	color: white;
+	text-decoration: none;
+}
+
+.start-btn:hover {
+	background: #0b5ed7;
+	transform: scale(1.05);
+}
+
+/* Mobile responsive */
+@media ( max-width : 768px) {
+	.contact {
+		height: 90vh;
+	}
+	.contact h1 {
+		font-size: 32px;
+	}
+	.contact p {
+		width: 90%;
+	}
+}

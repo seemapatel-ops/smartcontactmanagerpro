@@ -1,0 +1,180 @@
+/* ============================================
+   SIDEBAR COMPONENT - Modern & Sleek
+   ============================================ */
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: linear-gradient(180deg, #0f2b3d 0%, #1a4a6f 100%);
+    color: white;
+    padding-top: 70px;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+
+.sidebar .item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    margin: 5px 10px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar .item i {
+    width: 24px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar .item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    transform: translateX(5px);
+}
+
+.sidebar .item:hover i {
+    transform: scale(1.1);
+}
+
+.sidebar .item.active {
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    color: #0f2b3d;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+.sidebar .item.active i {
+    color: #0f2b3d;
+}
+
+/* Sidebar Cross Button */
+.crossBtn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+    display: none;
+}
+
+.crossBtn:hover {
+    transform: rotate(90deg);
+    color: #ffd700;
+}
+
+/* Sidebar Scrollbar */
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Sidebar User Profile Section */
+.sidebar-user {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.sidebar-user img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid #ffd700;
+    margin-bottom: 10px;
+    object-fit: cover;
+}
+
+.sidebar-user h4 {
+    font-size: 1rem;
+    margin: 5px 0;
+    color: white;
+}
+
+.sidebar-user p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+/* Sidebar Menu Divider */
+.sidebar-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 10px 20px;
+}
+
+/* Responsive Sidebar */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+        box-shadow: none;
+    }
+    
+    .sidebar.show {
+        transform: translateX(0);
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .crossBtn {
+        display: block;
+    }
+    
+    .sidebar .item {
+        padding: 10px 16px;
+        margin: 3px 8px;
+    }
+}
+
+/* Sidebar Animation */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.sidebar .item {
+    animation: slideInLeft 0.3s ease forwards;
+    animation-delay: calc(var(--item-index, 0) * 0.05s);
+    opacity: 0;
+}
+
+.sidebar .item:nth-child(1) { --item-index: 1; }
+.sidebar .item:nth-child(2) { --item-index: 2; }
+.sidebar .item:nth-child(3) { --item-index: 3; }
+.sidebar .item:nth-child(4) { --item-index: 4; }
+.sidebar .item:nth-child(5) { --item-index: 5; }
+.sidebar .item:nth-child(6) { --item-index: 6; }

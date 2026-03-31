@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorite Contacts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/favorite.css}">
+</head>
+<body>
+
+<div class="container py-4">
+    
+    <!-- Header -->
+    <div class="text-center mb-4">
+        <h1 class="text-white">
+            <i class="fas fa-star text-warning"></i> Favorite Contacts
+        </h1>
+        <p class="text-white-50">Your important contacts</p>
+    </div>
+    
+    <!-- Stats -->
+    <div class="card bg-white mb-4 shadow-sm">
+        <div class="card-body text-center">
+            <i class="fas fa-heart text-danger fs-1"></i>
+            <h2 class="mb-0" th:text="${totalFavorites}">0</h2>
+            <small class="text-muted">Total Favorites</small>
+        </div>
+    </div>
+    
+    <!-- Search -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <div class="input-group">
+                <span class="input-group-text bg-white">
+                    <i class="fas fa-search text-primary"></i>
+                </span>
+                <input type="text" id="searchInput" class="form-control" placeholder="Search...">
+                <button class="btn btn-primary" onclick="searchFav()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Alert -->
+    <div th:if="${session.message}" th:class="'alert alert-' + ${session.message.type} + ' alert-dismissible'" role="alert">
+        <span th:text="${session.message.content}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <th:block th:text="${#session.removeAttribute('message')}"></th:block>
+    </div>
+    
+    <!-- Empty State -->
+    <div th:if="${contacts.content.isEmpty()}" class="card shadow-sm">
+        <div class="card-body text-center py-5">
+            <i class="fas fa-star fa-4x text-warning mb-3"></i>
+            <h4>No Favorites</h4>
+            <p class="text-muted">No contacts in favorites yet</p>
+            <a th:href="@{/user/show-contacts}" class="btn btn-primary">
+                <i class="fas fa-list"></i> View All Contacts
+            </a>
+        </div>
+    </div>
+    
+    <!-- Contacts List -->
+    <div th:if="${!contacts.content.isEmpty()}">
+        <div class="row" id="contactList">
+            <div th:each="c : ${contacts.content}" class="col-md-4 mb-3 contact-card"
+                 data-name="${c.name}" data-email="${c.email}" data-phone="${c.phone}">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="position-relative">
+                            <img th:src="@{'/img/' + ${c.image}}" class="rounded-circle mb-3" 
+                                 style="width: 80px; height: 80px; object-fit: cover; border: 3px solid #ffd700;"
+                                 onerror="this.src='https://ui-avatars.com/api/?name=' + encodeURIComponent('${c.name}') + '&background=667eea&color=fff'">
+                            <i class="fas fa-star text-warning position-absolute" 
+                               style="top: 0; right: 30px; font-size: 24px;"></i>
+                        </div>
+                        <h5 th:text="${c.name}">Name</h5>
+                        <p class="text-muted small mb-1">
+                            <i class="fas fa-envelope"></i> <span th:text="${c.email}">email</span>
+                        </p>
+                        <p class="text-muted small">
+                            <i class="fas fa-phone"></i> <span th:text="${c.phone}">phone</span>
+                        </p>
+                        <div class="btn-group mt-2">
+                            <a th:href="@{/user/contact/{id}(id=${c.cId})}" class="btn btn-sm btn-outline-info">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a th:href="@{/user/update-contact/{id}(id=${c.cId})}" class="btn btn-sm btn-outline-warning">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a th:href="@{/user/remove-favorite/{id}(id=${c.cId})}" 
+                               onclick="return confirm('Remove from favorites?')" 
+                               class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pagination -->
+        <nav th:if="${totalPages > 1}" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li th:classappend="${currentPage == 0} ? 'disabled' : ''" class="page-item">
+                    <a class="page-link" th:href="@{/user/favorite-contacts(page=${currentPage - 1})}">Prev</a>
+                </li>
+                <li class="page-item active">
+                    <span class="page-link" th:text="${currentPage + 1} + ' / ' + ${totalPages}"></span>
+                </li>
+                <li th:classappend="${currentPage + 1 >= totalPages} ? 'disabled' : ''" class="page-item">
+                    <a class="page-link" th:href="@{/user/favorite-contacts(page=${currentPage + 1})}">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function searchFav() {
+    let input = document.getElementById('searchInput');
+    let filter = input.value.toLowerCase();
+    let cards = document.querySelectorAll('.contact-card');
+    
+    cards.forEach(card => {
+        let name = card.getAttribute('data-name')?.toLowerCase() || '';
+        let email = card.getAttribute('data-email')?.toLowerCase() || '';
+        let phone = card.getAttribute('data-phone')?.toLowerCase() || '';
+        
+        if (name.includes(filter) || email.includes(filter) || phone.includes(filter)) {
+            card.style.display = '';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+document.getElementById('searchInput')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') searchFav();
+});
+</script>
+
+</body>
+</html>

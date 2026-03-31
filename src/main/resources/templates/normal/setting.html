@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title th:text="${title}">Settings | Smart Contact Manager</title>
+
+<!-- Bootstrap CSS -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Settings CSS -->
+<link rel="stylesheet" th:href="@{/css/setting.css}">
+</head>
+<body>
+	<div class="settings-page">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-8 col-lg-6">
+
+					<!-- Success/Error Message -->
+					<div th:if="${session.message}"
+						th:class="'alert-message alert-' + ${session.message.type} + ' show'"
+						role="alert">
+						<i th:if="${session.message.type == 'success'}"
+							class="fas fa-check-circle"></i> <i
+							th:if="${session.message.type == 'danger'}"
+							class="fas fa-exclamation-circle"></i> <span
+							th:text="${session.message.content}"></span>
+						<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+					</div>
+
+					<!-- Settings Card -->
+					<div class="settings-card">
+						<div class="settings-card-header">
+							<h3>
+								<i class="fas fa-cog"></i> <span th:text="${title}">Settings</span>
+							</h3>
+							<p>Manage your account preferences</p>
+						</div>
+
+						<div class="settings-card-body">
+							<form th:action="@{/user/update-setting}" method="post"
+								th:object="${user}" id="settingsForm">
+
+								<!-- Name Field -->
+								<div class="form-field">
+									<label class="field-label"> <i class="fas fa-user"></i>
+										Full Name
+									</label> <input type="text" th:field="*{name}" class="field-input"
+										placeholder="Enter your full name" required> <small
+										class="field-hint">This is your display name</small>
+								</div>
+
+								<!-- Email Field -->
+								<div class="form-field">
+									<label class="field-label"> <i class="fas fa-envelope"></i>
+										Email Address
+									</label> <input type="email" th:field="*{email}" class="field-input"
+										placeholder="Enter your email" required> <small
+										class="field-hint">We'll never share your email</small>
+								</div>
+
+								<!-- Divider -->
+								<div class="form-divider">
+									<span>Security</span>
+								</div>
+
+								<!-- Password Field -->
+								<div class="form-field">
+									<label class="field-label"> <i class="fas fa-lock"></i>
+										New Password
+									</label>
+									<div class="password-wrapper">
+										<input type="password" name="password" class="field-input"
+											placeholder="Enter new password" id="password"> <i
+											class="fas fa-eye toggle-password"
+											onclick="togglePassword('password')"></i>
+									</div>
+									<small class="field-hint">Leave blank to keep current
+										password</small>
+								</div>
+
+								<!-- Confirm Password Field -->
+								<div class="form-field">
+									<label class="field-label"> <i
+										class="fas fa-check-circle"></i> Confirm Password
+									</label>
+									<div class="password-wrapper">
+										<input type="password" name="confirmPassword"
+											class="field-input" placeholder="Confirm new password"
+											id="confirmPassword"> <i
+											class="fas fa-eye toggle-password"
+											onclick="togglePassword('confirmPassword')"></i>
+									</div>
+								</div>
+
+								<!-- Divider -->
+								<div class="form-divider">
+									<span>Preferences</span>
+								</div>
+
+								<!-- Notifications -->
+								<div class="checkbox-field">
+									<input type="checkbox" th:checked="${user.notifications}"
+										name="notifications" id="notify"> <label for="notify">
+										<i class="fas fa-bell"></i> Email Notifications
+									</label> <small>Receive email notifications for important
+										updates</small>
+								</div>
+
+								<!-- Dark Mode -->
+								<div class="checkbox-field">
+									<input type="checkbox" th:checked="${user.darkMode}"
+										name="darkMode" id="dark"> <label for="dark">
+										<i class="fas fa-moon"></i> Dark Mode
+									</label> <small>Switch to dark theme for comfortable viewing</small>
+								</div>
+								<!-- Buttons -->
+								<div class="action-buttons">
+									<a th:href="@{/user/settings}" type="submit" class="btn-save"
+										id="saveBtn"> <i class="fas fa-save"></i> Save Changes
+									</a> <a th:href="@{/user/dashboard}" class="btn-cancel"> <i
+										class="fas fa-arrow-left"></i> Back to Dashboard
+									</a>
+								</div>
+
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Scripts -->
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+	<script>
+    // Password visibility toggle
+    function togglePassword(fieldId) {
+        const field = document.getElementById(fieldId);
+        const icon = event.target;
+        
+        if (field.type === "password") {
+            field.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        } else {
+            field.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    }
+    
+    // Form validation
+    document.getElementById('settingsForm').addEventListener('submit', function(e) {
+        const password = document.querySelector('input[name="password"]').value;
+        const confirmPassword = document.querySelector('input[name="confirmPassword"]').value;
+        
+        if (password !== confirmPassword) {
+            e.preventDefault();
+            alert('Passwords do not match!');
+            return false;
+        }
+        
+        // Show loading state
+        const saveBtn = document.getElementById('saveBtn');
+        saveBtn.classList.add('loading');
+        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+    });
+    
+    // Auto hide alerts after 5 seconds
+    setTimeout(function() {
+        const alerts = document.querySelectorAll('.alert-message');
+        alerts.forEach(function(alert) {
+            alert.style.opacity = '0';
+            setTimeout(function() {
+                alert.style.display = 'none';
+            }, 300);
+        });
+    }, 5000);
+</script>
+</body>
+</html>

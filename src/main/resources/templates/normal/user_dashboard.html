@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Smart Contact Manager</title>
+
+    <!-- Bootstrap & FontAwesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a class="navbar-brand" th:href="@{/user/dashboard}">
+                <i class="fas fa-address-book"></i> Smart Contact Manager
+            </a>
+            <div class="d-flex align-items-center ms-auto">
+                <span class="text-white me-3">
+                    <i class="fas fa-user-circle"></i> 
+                    <span th:text="${user.name}">User Name</span>
+                </span>
+                <a th:href="@{/logout}" class="btn btn-danger btn-sm">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar with Complete Menu -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h5><i class="fas fa-cloud"></i> SCM Pro</h5>
+        </div>
+        
+        <!-- Dashboard -->
+        <a th:href="@{/user/dashboard}" class="active">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+        </a>
+        
+        <!-- Add Contact -->
+        <a th:href="@{/user/add-contact}">
+            <i class="fas fa-user-plus"></i>
+            <span>Add Contact</span>
+        </a>
+        
+        <!-- All Contacts -->
+        <a th:href="@{/user/show-contacts}">
+            <i class="fas fa-address-book"></i>
+            <span>All Contacts</span>
+            <span class="badge" th:text="${totalContacts}">0</span>
+        </a>
+        
+        <!-- Favorite Contacts -->
+        <a th:href="@{/user/favorite-contacts}">
+            <i class="fas fa-heart"></i>
+            <span>Favorites</span>
+            <span class="badge bg-danger" th:text="${favoriteCount}">0</span>
+        </a>
+        
+        
+        <!-- My Profile -->
+        <a th:href="@{/user/profile}">
+            <i class="fas fa-user-circle"></i>
+            <span>My Profile</span>
+        </a>
+      
+        <!-- Settings -->
+        <a th:href="@{/user/settings}">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </a>
+        
+        <!-- Help & Support -->
+        <a th:href="@{/user/help}">
+            <i class="fas fa-question-circle"></i>
+            <span>Help & Support</span>
+        </a>
+        
+        <hr class="sidebar-divider">
+        
+        <!-- Logout -->
+        <a th:href="@{/logout}" class="logout-link">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="content-wrapper">
+            <!-- Welcome Header -->
+            <div class="welcome-header mb-4">
+                <h3>
+                    <i class="fas fa-hand-peace"></i> 
+                    Welcome, <span th:text="${user.name}">Sheetal Patel</span>
+                </h3>
+                <p class="text-muted">Here's what's happening with your contacts today!</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row stats-cards">
+                <!-- Total Contacts -->
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="card stat-card primary-card">
+                        <div class="card-body">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5 class="card-title">Total Contacts</h5>
+                                <p class="card-text fs-2 fw-bold" th:text="${totalContacts}">3</p>
+                                <small class="stat-change">
+                                    <i class="fas fa-chart-line"></i> +12% from last month
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Contacts -->
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="card stat-card success-card">
+                        <div class="card-body">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5 class="card-title">New Contacts</h5>
+                                <p class="card-text fs-2 fw-bold" th:text="${newContacts}">0</p>
+                                <small class="stat-change">
+                                    <i class="fas fa-calendar"></i> This month
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Contacts -->
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="card stat-card warning-card">
+                        <div class="card-body">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h5 class="card-title">Active Contacts</h5>
+                                <p class="card-text fs-2 fw-bold" th:text="${activeContacts}">3</p>
+                                <small class="stat-change">
+                                    <i class="fas fa-percent"></i> 100% active
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions & Recent Contacts -->
+            <div class="row mt-4">
+                <!-- Quick Actions -->
+                <div class="col-md-6 mb-4">
+                    <div class="card quick-actions-card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-bolt"></i> Quick Actions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <a th:href="@{/user/add-contact}" class="quick-action-btn">
+                                        <i class="fas fa-user-plus fa-2x"></i>
+                                        <span>Add New Contact</span>
+                                    </a>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <a th:href="@{/user/import-contacts}" class="quick-action-btn">
+                                        <i class="fas fa-file-import fa-2x"></i>
+                                        <span>Import Contacts</span>
+                                    </a>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <a th:href="@{/user/groups}" class="quick-action-btn">
+                                        <i class="fas fa-layer-group fa-2x"></i>
+                                        <span>Create Group</span>
+                                    </a>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <a th:href="@{/user/backup}" class="quick-action-btn">
+                                        <i class="fas fa-database fa-2x"></i>
+                                        <span>Backup Data</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Contacts -->
+                <div class="col-md-6 mb-4">
+                    <div class="card recent-contacts-card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-clock"></i> Recent Contacts</h5>
+                            <a th:href="@{/user/show-contacts}" class="btn btn-sm btn-link">View All</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="recent-contact-list">
+                                <!-- Recent contacts will be dynamically loaded -->
+                                <div class="text-center text-muted" th:if="${recentContacts == null}">
+                                    <i class="fas fa-inbox fa-3x"></i>
+                                    <p>No recent contacts</p>
+                                </div>
+                                <div th:each="contact : ${recentContacts}" class="recent-contact-item">
+                                    <img th:src="${contact.imageUrl != null ? contact.imageUrl : '/images/default-profile.png'}" 
+                                         class="contact-img" alt="Contact">
+                                    <div class="contact-info">
+                                        <h6 th:text="${contact.name}">Contact Name</h6>
+                                        <small th:text="${contact.email}">email@example.com</small>
+                                    </div>
+                                    <a th:href="@{/user/contact/{id}(id=${contact.id})}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips Section -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="alert alert-info tips-alert">
+                        <i class="fas fa-lightbulb"></i>
+                        <strong>Pro Tip:</strong> Use the sidebar to navigate through your contacts. 
+                        You can organize contacts into groups for better management!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('active');
+            });
+        }
+        
+        // Dropdown toggle for Import/Export
+        document.querySelectorAll('.dropdown-toggle-custom').forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const parent = this.closest('.dropdown-menu-custom');
+                // Close other dropdowns
+                document.querySelectorAll('.dropdown-menu-custom').forEach(item => {
+                    if (item !== parent) {
+                        item.classList.remove('active');
+                    }
+                });
+                parent.classList.toggle('active');
+            });
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown-menu-custom')) {
+                document.querySelectorAll('.dropdown-menu-custom').forEach(item => {
+                    item.classList.remove('active');
+                });
+            }
+        });
+        
+        // Active link highlighting
+        const currentUrl = window.location.href;
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            if (link.href === currentUrl) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
